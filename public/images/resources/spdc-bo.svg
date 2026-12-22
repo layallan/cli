@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <title>Adaptive pump shaping with Bayesian optimization</title>
+  <desc>Conceptual schematic of a pump field, an SPDC surrogate, and a target OAM spectrum linked by an adaptive Bayesian optimization loop. The bars illustrate a target, not measured data.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="#175d65"/></marker>
+    <radialGradient id="mode"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff"/><stop offset=".55" stop-color="#568f97"/><stop offset=".75" stop-color="#b5d6d8"/><stop offset="1" stop-color="#f2f7f7"/></radialGradient>
+  </defs>
+  <rect width="900" height="560" fill="#fff"/>
+  <g font-family="Calibri, Carlito, Arial, sans-serif" fill="#17282d" text-anchor="middle">
+    <text x="450" y="58" font-size="27">Adaptive control of quantum light</text>
+    <rect x="35" y="105" width="235" height="230" rx="5" fill="#edf3f3" stroke="#ced8d8"/>
+    <circle cx="152" cy="202" r="66" fill="url(#mode)"/>
+    <path d="M107 212Q130 156 168 168T201 214M109 228Q133 184 166 191T195 236" fill="none" stroke="#635b89" stroke-width="2.5"/>
+    <text x="152" y="302" font-size="24">Pump field</text>
+    <rect x="332" y="105" width="235" height="230" rx="5" fill="#f1eff6" stroke="#d3cddd"/>
+    <path d="M390 172 454 145 510 173 445 204Z" fill="#d3cddd" stroke="#635b89" stroke-width="2"/>
+    <path d="M390 172v65l55 31v-64ZM445 204l65-31v64l-65 31Z" fill="#e1dce9" stroke="#635b89" stroke-width="2"/>
+    <text x="450" y="302" font-size="24">SPDC surrogate</text>
+    <rect x="630" y="105" width="235" height="230" rx="5" fill="#edf3f3" stroke="#ced8d8"/>
+    <path d="M665 155v100h168" fill="none" stroke="#61777b" stroke-width="2"/>
+    <path d="M687 250v-65m25 65v-65m25 65v-65m25 65v-65m25 65v-65m25 65v-65" stroke="#568f97" stroke-width="14"/>
+    <text x="747" y="302" font-size="24">Target OAM spectrum</text>
+    <path d="M275 218h48M572 218h48" fill="none" stroke="#175d65" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="285" y="407" width="330" height="68" rx="5" fill="#d7e3e2" stroke="#175d65"/>
+    <text x="450" y="450" font-size="26">Bayesian optimization</text>
+    <path d="M747 345v96H627M273 441H152v-96" fill="none" stroke="#175d65" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="450" y="524" font-size="21" fill="#596a6e">Optimize · perturb · adapt</text>
+  </g>
+</svg>

@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import overrides from "../../public/publication-overrides.json";
 
-type Article = { doi: string; title: string; venue: string; year: string; publishedDoi?: string; status?: string };
+type Article = { doi: string; title: string; venue: string; year: string; publishedDoi?: string; status?: string; authors?: string; contribution?: string };
+
+const curated = overrides as Record<string, Partial<Article>>;
+const withCuratedDetails = (article: Article): Article => ({ ...article, ...curated[article.doi.toLowerCase()] });
 
 function isArticle(article: Partial<Article> | null): article is Article {
   return !!article && typeof article.doi === "string" && /^10\.\d{4,9}\//.test(article.doi)
@@ -19,7 +23,11 @@ function usePublicationFeed(initial: Article[], feed: "journal-publications" | "
       const response = await fetch(`https://raw.githubusercontent.com/layallan/cli/main/public/${feed}.json`, { signal: controller.signal });
       if (!response.ok) return;
       const next = await response.json();
-      if (Array.isArray(next) && next.length && next.every(isArticle)) setArticles(next);
+      if (Array.isArray(next) && next.length && next.every(isArticle)) {
+        // A remote snapshot may lag behind a new Pages release. Keep new local
+        // records while accepting newly discovered works and publisher updates.
+        setArticles(current => [...new Map([...current, ...next].map(article => [article.doi.toLowerCase(), article])).values()]);
+      }
     }
     refresh().catch(() => { /* Offline readers keep the prerendered bibliography. */ });
     return () => controller.abort();
@@ -28,8 +36,8 @@ function usePublicationFeed(initial: Article[], feed: "journal-publications" | "
 }
 
 export function PublicationList({ journals, preprints }: { journals: Article[]; preprints: Article[] }) {
-  const journalArticles = usePublicationFeed(journals, "journal-publications");
-  const manuscripts = usePublicationFeed(preprints, "preprints");
+  const journalArticles = usePublicationFeed(journals, "journal-publications").map(withCuratedDetails);
+  const manuscripts = usePublicationFeed(preprints, "preprints").map(withCuratedDetails);
   const works = new Map(journalArticles.map(article => [article.doi.toLowerCase(), { article, versions: [] as Article[] }]));
   for (const manuscript of manuscripts) {
     const journal = manuscript.publishedDoi && works.get(manuscript.publishedDoi.toLowerCase());
@@ -47,8 +55,10 @@ export function PublicationList({ journals, preprints }: { journals: Article[]; 
             <span className="publication-number">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <h3><a href={`https://doi.org/${article.doi}`}>{article.title}</a></h3>
+              {article.authors && <p>{article.authors}</p>}
               <p>
                 {article.venue}{article.status && ` · ${article.status}`}
+                {article.contribution && <> · <strong>{article.contribution}</strong></>}
                 {article.publishedDoi && <> · <a href={`https://doi.org/${article.publishedDoi}`}>Published version</a></>}
                 {versions.map(version => (
                   <span key={version.doi}> · <a href={`https://doi.org/${version.doi}`}>Preprint ({version.venue})</a></span>

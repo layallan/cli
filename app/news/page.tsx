@@ -18,6 +18,10 @@ const marks = {
   spie: ["spie.svg", "SPIE"],
   light: ["light.svg", "Light: Science & Applications"],
   optica: ["optica.svg", "Optica"],
+  opticaq: ["", "Optica Quantum"],
+  nc: ["", "Nature Communications"],
+  aps: ["aps-summit.svg", "APS Global Physics Summit"],
+  cern: ["cern.svg", "CERN"],
   fio: ["fio.png", "Frontiers in Optics + Laser Science"],
   linac: ["linac.png", "LINAC 2026"],
   ucla: ["ucla.svg", "UCLA"],
@@ -37,6 +41,30 @@ type NewsEntry = {
 };
 
 const entries: NewsEntry[] = [
+  {
+    date: "2027", marks: ["cern"],
+    story: <>Hao Zhang will give an <strong>invited talk</strong>, <em>Light-Driven Beam Control at the Source: Demonstration at LCLS-II</em>, at the e-BLIP Workshop at CERN.</>,
+  },
+  {
+    date: "2027", marks: ["aps"],
+    story: <>Hao Zhang will give an <strong>oral presentation</strong>, <em>Triangular Photocathode Laser Pulses for High Transformer Ratio Wakefields at AWA</em>, at the APS Global Physics Summit, BeamNetUS Mini-Symposium.</>,
+    links: [["APS Global Physics Summit", "https://www.aps.org/events/2027/summit"]],
+  },
+  {
+    date: "2027", marks: ["aps"],
+    story: <>Hao Zhang will present a <strong>poster</strong>, <em>Radially Polarized Laser Wakefields for Higher Spectral Charge Density at BELLA HTT</em>, at the APS Global Physics Summit, Physics of Beams (DPB) Poster Session.</>,
+    links: [["APS Global Physics Summit", "https://www.aps.org/events/2027/summit"]],
+  },
+  {
+    date: "2026-12", marks: ["nc"],
+    story: <>Our paper, <em>Upstream Laser-based Longitudinal Enhancement of Relativistic Photoelectrons</em>, has been accepted by <strong>Nature Communications</strong> and is now available as an Early Access article.</>,
+    links: [["Read the paper", "https://doi.org/10.1038/s41467-026-80525-5"]],
+  },
+  {
+    date: "2026-12", marks: ["opticaq"],
+    story: <>Our paper, <em>Physics-guided inference of the high-dimensional spatial mode distribution of bright squeezed vacuum</em>, has been accepted by <strong>Optica Quantum</strong> (4(6), 621–630, 2026). Hao Zhang is a <strong>co-first author</strong>.</>,
+    links: [["Read the paper", "https://doi.org/10.1364/OPTICAQ.607802"]],
+  },
   {
     date: "2026", marks: ["cleo"],
     story: <>Hao Zhang will chair the CLEO 2027 A&amp;T Topical Review on <strong>AI for Programmable and Agentic Photonic Systems: From Light Generation and Measurement to Autonomous Operation</strong>.</>,
@@ -155,8 +183,8 @@ export default function NewsPage() {
                   {links && <div className="news-links">{links.map(([name, href]) => <a key={href} href={href}>{name}</a>)}</div>}
                 </div>
                 <div className={logos.length > 1 ? "news-marks news-marks-group" : "news-marks"}>
-                  {logos.map(key => key === "west" ? (
-                    <span className="news-wordmark" key={key}>{marks[key][1]}</span>
+                  {logos.map(key => !marks[key][0] ? (
+                    <span className={`news-wordmark mark-${key}`} key={key}>{marks[key][1]}</span>
                   ) : (
                     <img key={key} className={`mark-${key}`} src={`${imageRoot}/${marks[key][0]}`} alt={marks[key][1]} loading="lazy" />
                   ))}

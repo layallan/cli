@@ -1,0 +1,90 @@
+.resource-list {
+  padding-top: 28px;
+}
+
+.resource-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: 52px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resource-item:last-child {
+  border-bottom: 0;
+}
+
+.resource-image {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: var(--white);
+  cursor: zoom-in;
+}
+
+.resource-image img {
+  width: 100%;
+  height: auto;
+  max-height: 410px;
+  object-fit: contain;
+}
+
+.resource-name {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.resource-copy h2 {
+  margin-bottom: 20px;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.12;
+}
+
+.resource-description {
+  margin-bottom: 24px;
+  color: var(--ink-soft);
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+.resource-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.resource-github:hover span:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.resource-github:focus-visible,
+.resource-image:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+@media (max-width: 720px) {
+  .resource-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 36px;
+  }
+
+  .resource-image img {
+    max-height: 340px;
+  }
+
+  .resource-description {
+    font-size: 20px;
+  }
+}

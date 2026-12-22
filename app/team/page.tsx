@@ -32,13 +32,17 @@ export default function TeamPage() {
               <h2>Hao Zhang</h2>
               <p className="profile-role">
                 Photonics researcher working at the intersection of
-                intelligent light, nonlinear optics, machine learning, and
-                advanced scientific instruments.
+                Light Intelligence, biosensing, nonlinear optics, machine
+                learning, and advanced scientific instruments.
               </p>
               <p>
                 Hao leads the LCLS laser subgroup and develops new ways to
-                shape, measure, model, and control light across nonlinear
-                optics, ultrafast science, and accelerator applications.
+                modulate, measure, model, and control light across nonlinear
+                optics, ultrafast science, and accelerator applications. His
+                biosensing research combines optical sensing and imaging with
+                machine learning to characterize biological systems, including
+                extracellular vesicles, toward applications in precision health
+                and biopharmaceutical discovery.
               </p>
               <div className="profile-links">
                 <a

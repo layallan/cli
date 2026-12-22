@@ -30,7 +30,10 @@
 .news-marks .mark-hpl { height: 6rem; }
 .news-marks-group { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 .news-marks-group img { height: 2.2rem; }
-.news-wordmark { font: bold .95rem/1.05 Georgia, serif; text-align: center; }
+.news-wordmark { max-width: 100%; overflow-wrap: anywhere; font: bold .95rem/1.05 Georgia, serif; text-align: center; }
+.news-wordmark.mark-nc, .news-wordmark.mark-opticaq { font-size: 1.2rem; line-height: 1.2; }
+.news-marks .mark-cern { height: 6rem; width: 6rem; padding: .6rem; background: #0053a1; }
+.news-marks .mark-aps { padding: .25rem; }
 .news-marks .mark-cleo, .news-marks .mark-fio {
   box-sizing: border-box;
   padding: .4rem .65rem;
@@ -49,4 +52,5 @@
   .news-marks-group { grid-template-columns: 1fr; gap: .45rem; }
   .news-marks-group img { height: 1.5rem; }
   .news-marks .mark-hpl { height: 4.5rem; }
+  .news-marks .mark-cern { height: 4.5rem; width: 4.5rem; }
 }

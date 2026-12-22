@@ -12,8 +12,8 @@ const highlights = [
   {
     title: "Shaping relativistic electron beams at the source",
     image: "upstream.jpg",
-    source: "Nature Communications · Pre-accepted",
-    href: "https://arxiv.org/abs/2601.03580",
+    source: "Nature Communications (2026) · Early Access",
+    href: "https://doi.org/10.1038/s41467-026-80525-5",
   },
   {
     title: "Classifying extracellular vesicles with optical tweezers",
@@ -60,6 +60,8 @@ const highlights = [
   {
     title: "Predicting the spatial mode distribution of light",
     image: "spatial-modes.png",
+    source: "Optica Quantum 4(6), 621–630 (2026) · Co-first author",
+    href: "https://doi.org/10.1364/OPTICAQ.607802",
   },
 ];
 

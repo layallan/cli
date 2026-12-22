@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "public" / "journal-publications.json"
 PREPRINTS = ROOT / "public" / "preprints.json"
+OVERRIDES = json.loads((ROOT / "public" / "publication-overrides.json").read_text(encoding="utf-8"))
 ORCID = "0000-0002-8472-6137"
 SCHOLAR_ID = "L7n2XRAAAAAJ"
 CROSSREF = "https://api.crossref.org/works"
@@ -169,6 +170,7 @@ def refresh():
 
 
 def save_snapshot(path, records):
+    records = ({**p, **OVERRIDES.get(p["doi"].lower(), {})} for p in records)
     ordered = sorted(records, key=lambda p: (-int(p["year"]), p["title"].casefold(), p["doi"]))
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(ordered, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

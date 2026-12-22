@@ -6,6 +6,7 @@ const navigation = [
   ["Team", "/team"],
   ["Research", "/research"],
   ["Publications", "/publications"],
+  ["Open Resources", "/resources"],
   ["News", "/news"],
   ["Funding", "/funding"],
   ["Gallery", "/gallery"],
