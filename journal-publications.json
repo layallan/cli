@@ -24,6 +24,14 @@
     "year": "2026"
   },
   {
+    "doi": "10.1364/opticaq.607802",
+    "title": "Physics-guided inference of the high-dimensional spatial mode distribution of bright squeezed vacuum",
+    "venue": "Optica Quantum 4(6), 621–630",
+    "year": "2026",
+    "authors": "Y. Xu, H. Zhang, W. Zhang, L. Niu, M. Amooei, S. Carbajo, and R. W. Boyd",
+    "contribution": "Hao Zhang: co-first author"
+  },
+  {
     "doi": "10.1117/1.ap.8.4.044003",
     "title": "Structured light at the extreme: harnessing spatiotemporal control for high-field laser–matter interactions",
     "venue": "Advanced Photonics 8(4), 044003",
@@ -34,6 +42,14 @@
     "title": "Tunable phase-coherent FWM for quantum wavelength interconnects",
     "venue": "Advanced Photonics Nexus 5(6), 066002",
     "year": "2026"
+  },
+  {
+    "doi": "10.1038/s41467-026-80525-5",
+    "title": "Upstream Laser-based Longitudinal Enhancement of Relativistic Photoelectrons",
+    "venue": "Nature Communications",
+    "year": "2026",
+    "status": "Early Access",
+    "authors": "H. Zhang, R. Lemons, J. Hirschman, N. Sudar, N. Neveu, R. Robles, P. Franz, D. Cesar, Z. Zhu, M. Britton, K. Borne, Z. Zhang, K. A. Larsen, B. Mencer, J. Baker, C. Pennington, R. Obaid, T. Driver, Y. Ding, R. Coffee, G. Just, F. Zhou, J. Qiang, J. Cryan, J. Robinson, M. Dunne, A. Marinelli, and S. Carbajo"
   },
   {
     "doi": "10.1038/s44328-025-00053-y",
