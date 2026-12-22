@@ -22,7 +22,8 @@ image path, alternative text, and GitHub URL. The shared navigation links to
 The current page reuses the corresponding research-highlight figures for
 DeepTimeGate, InverseInjectorShaping, and TrapNet_EVs. The GaitMotion figure is
 from `https://github.com/layallan/GaitMotion/blob/master/figure/figure0.png`.
-The SPDC_BO SVG is a conceptual optimization schematic, not experimental data.
+The SPDC_BO image is the author-provided highlight figure showing the optical
+setup and machine-learning feedback loop.
 
 ## Local development
 

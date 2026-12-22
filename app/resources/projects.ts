@@ -7,9 +7,9 @@ export const projects = [
     title: "Adaptive pump shaping for quantum entanglement",
     description:
       "Bayesian optimization of pump fields for high-dimensional orbital-angular-momentum entanglement. A lightweight surrogate example demonstrates adaptive control and recovery from wavefront aberrations.",
-    image: `${imageRoot}/resources/spdc-bo.svg`,
+    image: `${imageRoot}/resources/spdc-highlight.png`,
     imageAlt:
-      "Conceptual loop linking pump shaping, an SPDC surrogate, and an OAM spectrum through Bayesian optimization.",
+      "SPDC setup with a 355 nm pump laser, spatial light modulator, simulated phase aberration, BBO crystal, and single-photon detectors connected through machine-learning feedback.",
     github: "https://github.com/layallan/SPDC_BO",
   },
   {
